@@ -1,0 +1,53 @@
+# Build directories
+/build/
+/build-*/
+/out/
+
+# Cross-compilation sysroot
+/.sysroot/
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+CTestTestfile.cmake
+DartConfiguration.tcl
+cmake_install.cmake
+compile_commands.json
+Makefile
+Testing/
+
+# Object and dependency files
+*.o
+*.obj
+*.lo
+*.la
+*.lai
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+*.app
+*.d
+*.gcda
+*.gcno
+*.gcov
+
+# Precompiled headers and modules
+*.gch
+*.pch
+*.mod
+*.smod
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db
