@@ -2,6 +2,18 @@
 
 Modern C++20 port of [`pimoroni/scd4x-python`](https://github.com/pimoroni/scd4x-python) with optional Raspberry Pi Linux runtime support and Raspberry Pi OS cross-compilation presets.
 
+This library targets the Sensirion SCD4x family of photoacoustic CO2 sensors,
+including the SCD40, SCD41, and SCD43. These sensors provide CO2
+concentration, temperature, and relative humidity measurements over I2C.
+
+<img src="images/SCD41.png" width="300px">
+
+Click [here](https://sensirion.com/products/catalog/SEK-SCD41) to learn more
+about the Sensirion SCD4X sensor family.
+
+Pimoroni breakout board product page:
+[SCD41 CO2 Sensor Breakout](https://shop.pimoroni.com/products/scd41-co2-sensor-breakout)
+
 ## Requirements
 
 - CMake >= 3.16
@@ -23,6 +35,45 @@ Native debug build:
 cmake --preset native-debug
 cmake --build --preset native-debug
 ctest --test-dir build --output-on-failure
+```
+
+## Example Usage
+
+Basic periodic measurement loop:
+
+```cpp
+#include "scd4x/scd4x.hpp"
+
+#include <chrono>
+#include <iostream>
+#include <thread>
+
+int main() {
+    scd4x::SCD4X sensor;
+
+    sensor.start_periodic_measurement();
+
+    while (true) {
+        if (const auto measurement = sensor.measure()) {
+            std::cout << "CO2: " << measurement->co2_ppm << " ppm, "
+                      << "Temp: " << measurement->temperature_c << " C, "
+                      << "Humidity: " << measurement->relative_humidity_percent << " %RH\n";
+        }
+        std::this_thread::sleep_for(std::chrono::seconds(1));
+    }
+}
+```
+
+Configuration example:
+
+```cpp
+scd4x::SCD4X sensor;
+sensor.stop_periodic_measurement();
+sensor.set_temperature_offset(5.4);
+sensor.set_altitude(120);
+sensor.set_ambient_pressure(101300);
+sensor.set_automatic_self_calibration_enabled(true);
+sensor.persist_settings();
 ```
 
 Without Linux I2C backend:
